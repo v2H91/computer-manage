@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Thông tin Laptop"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edTenLaptop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tên laptop" />
+
+        <EditText
+            android:id="@+id/edLoai"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Loại (Văn phòng, Gaming...)" />
+
+        <EditText
+            android:id="@+id/edGia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Giá trị"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/edKichThuoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Kích thước màn hình"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/edChip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Chip (CPU)" />
+
+        <EditText
+            android:id="@+id/edRam"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="RAM (GB)"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Chọn Hãng sản xuất:" />
+
+        <Spinner
+            android:id="@+id/spnIdHang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Lưu" />
+
+    </LinearLayout>
+</ScrollView>
