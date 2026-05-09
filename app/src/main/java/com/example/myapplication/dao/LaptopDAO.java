@@ -52,6 +52,12 @@ public class LaptopDAO {
         return getListFromCursor(cursor);
     }
 
+    // Lấy laptop theo mã hãng
+    public List<Laptop> getLaptopByHang(int maHang) {
+        Cursor cursor = db.query("Laptop", null, "maHang = ?", new String[]{String.valueOf(maHang)}, null, null, null);
+        return getListFromCursor(cursor);
+    }
+
     // Tìm kiếm laptop động với JOIN
     public List<Laptop> searchLaptopDynamic(String sizeOp, double sizeVal, String ratingOp, int ratingVal) {
         // SQL JOIN để lọc theo cả thuộc tính laptop và đánh giá của hãng

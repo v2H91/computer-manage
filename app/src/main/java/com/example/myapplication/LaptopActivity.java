@@ -95,7 +95,21 @@ public class LaptopActivity extends AppCompatActivity {
     }
 
     private void loadData() {
-        list = laptopDAO.getAll();
+        // Kiểm tra xem có maHang truyền vào từ Intent không
+        int maHang = getIntent().getIntExtra("maHang", -1);
+        String tenHang = getIntent().getStringExtra("tenHang");
+
+        if (maHang != -1) {
+            // Nếu có maHang, chỉ lấy laptop của hãng đó
+            list = laptopDAO.getLaptopByHang(maHang);
+            if (tenHang != null) {
+                Toast.makeText(this, "Danh sách laptop hãng " + tenHang, Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            // Nếu không có, lấy tất cả laptop
+            list = laptopDAO.getAll();
+        }
+
         adapter = new LaptopAdapter(this, list);
         rvLaptop.setLayoutManager(new LinearLayoutManager(this));
         rvLaptop.setAdapter(adapter);

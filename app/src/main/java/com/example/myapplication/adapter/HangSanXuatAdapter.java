@@ -2,6 +2,7 @@ package com.example.myapplication.adapter;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,6 +14,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.LaptopActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.dao.HangSanXuatDAO;
 import com.example.myapplication.model.HangSanXuat;
@@ -42,6 +44,13 @@ public class HangSanXuatAdapter extends RecyclerView.Adapter<HangSanXuatAdapter.
         HangSanXuat h = list.get(position);
         holder.tvTenHang.setText(h.getTenHang());
         holder.tvDanhGia.setText("Đánh giá: " + h.getDanhGia() + " sao");
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, LaptopActivity.class);
+            intent.putExtra("maHang", h.getMaHang());
+            intent.putExtra("tenHang", h.getTenHang());
+            context.startActivity(intent);
+        });
 
         holder.btnXoa.setOnClickListener(v -> {
             if (dao.delete(h.getMaHang()) > 0) {
